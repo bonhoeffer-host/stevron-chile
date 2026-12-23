@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -24,29 +25,43 @@ export default function Header() {
   };
 
   return (
-    <header className={`fixed z-[1000] top-0 left-0 w-full transition-all duration-300 ${scrolled || menuOpen ? 'bg-black/[0.97] backdrop-blur-[16px] border-b border-white/[0.08]' : ''
-      }`}>
-      <div className="h-[72px] md:h-[98px] px-[clamp(18px,5vw,82px)] flex items-center gap-4">
+    <header className={`fixed z-[1000] top-0 left-0 w-full transition-all duration-300 ${
+      scrolled || menuOpen
+        ? 'bg-black/[0.97] backdrop-blur-[16px] border-b border-white/[0.08]'
+        : ''
+    }`}>
+      <div className="h-[65px] sm:h-[76px] md:h-[82px] lg:h-[90px] xl:h-[98px] px-[clamp(12px,3.5vw,82px)] flex items-center gap-2 sm:gap-3 lg:gap-4">
+
         {/* Logo */}
         <a className="flex-shrink-0" href="#inicio">
-          <img src="/logo-white.png" alt="Stevron" className="w-[160px] sm:w-[220px] md:w-[280px] lg:w-[270px]" />
+          <img
+            src="/logo-white.png"
+            alt="Stevron"
+            className="w-[clamp(105px,19vw,270px)]"
+          />
         </a>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex justify-center gap-[clamp(16px,2vw,38px)] flex-1">
-          <a onClick={() => scrollToSection('productos')} className="text-[15px] font-black uppercase tracking-[0.05em] cursor-pointer transition-colors hover:text-[#c3c82e]">Productos</a>
-          <a onClick={() => scrollToSection('sistema-1ne')} className="text-[15px] font-black uppercase tracking-[0.05em] cursor-pointer transition-colors hover:text-[#c3c82e]">Sistema 1ne</a>
-          <a onClick={() => scrollToSection('distribuidores')} className="text-[15px] font-black uppercase tracking-[0.05em] cursor-pointer transition-colors hover:text-[#c3c82e]">Distribuidores</a>
-          <a onClick={() => scrollToSection('soporte')} className="text-[15px] font-black uppercase tracking-[0.05em] cursor-pointer transition-colors hover:text-[#c3c82e]">Soporte</a>
-          <a onClick={() => scrollToSection('nosotros')} className="text-[15px] font-black uppercase tracking-[0.05em] cursor-pointer transition-colors hover:text-[#c3c82e]">Nosotros</a>
-          <a onClick={() => scrollToSection('contacto')} className="text-[15px] font-black uppercase tracking-[0.05em] cursor-pointer transition-colors hover:text-[#c3c82e]">Contacto</a>
+        {/* Desktop / Tablet Nav */}
+        <nav className="hidden sm:flex items-center justify-center gap-[clamp(7px,1.35vw,25px)] flex-1 min-w-0">
+          <a onClick={() => scrollToSection('productos')} className="whitespace-nowrap text-[clamp(9px,1.25vw,15px)] font-black uppercase tracking-[0.02em] cursor-pointer transition-colors hover:text-[#c3c82e]">Productos</a>
+
+          <a onClick={() => scrollToSection('sistema-1ne')} className="whitespace-nowrap text-[clamp(9px,1.25vw,15px)] font-black uppercase tracking-[0.02em] cursor-pointer transition-colors hover:text-[#c3c82e]">Sistema 1ne</a>
+
+          <a onClick={() => scrollToSection('distribuidores')} className="whitespace-nowrap text-[clamp(9px,1.25vw,15px)] font-black uppercase tracking-[0.02em] cursor-pointer transition-colors hover:text-[#c3c82e]">Distribuidores</a>
+
+          <a onClick={() => scrollToSection('soporte')} className="whitespace-nowrap text-[clamp(9px,1.25vw,15px)] font-black uppercase tracking-[0.02em] cursor-pointer transition-colors hover:text-[#c3c82e]">Soporte</a>
+
+          <a onClick={() => scrollToSection('nosotros')} className="whitespace-nowrap text-[clamp(9px,1.25vw,15px)] font-black uppercase tracking-[0.02em] cursor-pointer transition-colors hover:text-[#c3c82e]">Nosotros</a>
+
+          <a onClick={() => scrollToSection('contacto')} className="whitespace-nowrap text-[clamp(9px,1.25vw,15px)] font-black uppercase tracking-[0.02em] cursor-pointer transition-colors hover:text-[#c3c82e]">Contacto</a>
         </nav>
 
         {/* Right side: ES + hamburger */}
-        <div className="flex items-center gap-4 ml-auto">
-          <span className="text-[11px] font-black">ES⌄</span>
+        <div className="flex items-center gap-2 sm:gap-3 lg:gap-4 ml-auto shrink-0">
+          <span className="text-[9px] sm:text-[10px] lg:text-[11px] font-black whitespace-nowrap">ES⌄</span>
+
           <button
-            className="md:hidden flex flex-col justify-center gap-[5px] border-0 bg-transparent cursor-pointer p-1"
+            className="sm:hidden flex flex-col justify-center gap-[5px] border-0 bg-transparent cursor-pointer p-1"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Abrir menú"
           >
@@ -58,8 +73,9 @@ export default function Header() {
       </div>
 
       {/* Mobile slide-down menu */}
-      <div className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${menuOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
-        }`}>
+      <div className={`sm:hidden overflow-hidden transition-all duration-300 ease-in-out ${
+        menuOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
+      }`}>
         <nav className="flex flex-col px-[clamp(18px,5vw,82px)] pb-6 border-t border-white/10">
           {[
             { id: 'productos', label: 'Productos' },
